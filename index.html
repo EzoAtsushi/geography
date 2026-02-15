@@ -1,0 +1,1726 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AFRICA & OCEANIA QUEST - 凜太郎の地理アーケード</title>
+  <style>
+
+    :root{
+      --bg:#05050A;
+      --bg2:#0A0A14;
+      --panel:#121226;
+      --panel2:#0F1020;
+      --ink:#E9F1FF;
+      --muted:#9FB2D1;
+      --accent:#00E5FF;
+      --accent2:#7CFF6B;
+      --warn:#FFD23F;
+      --bad:#FF3B4D;
+      --good:#7CFF6B;
+      --shadow: 8px 8px 0 rgba(0,0,0,.85);
+      --shadow2: 4px 4px 0 rgba(0,0,0,.85);
+      --pixel: ui-monospace, "MS Gothic", "MS PGothic", "Osaka-Mono", Consolas, "Courier New", monospace;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:var(--pixel);
+      color:var(--ink);
+      background:
+        radial-gradient(1200px 700px at 20% 10%, rgba(0,229,255,.12), transparent 60%),
+        radial-gradient(900px 600px at 80% 30%, rgba(124,255,107,.08), transparent 55%),
+        radial-gradient(700px 520px at 40% 90%, rgba(255,59,77,.08), transparent 55%),
+        linear-gradient(180deg, var(--bg), var(--bg2));
+      overflow-x:hidden;
+      image-rendering: pixelated;
+    }
+    /* CRT scanlines + vignette */
+    body::before{
+      content:"";
+      position:fixed; inset:0;
+      background:
+        repeating-linear-gradient(
+          to bottom,
+          rgba(255,255,255,.06) 0px,
+          rgba(255,255,255,.06) 1px,
+          rgba(0,0,0,0) 2px,
+          rgba(0,0,0,0) 4px
+        );
+      mix-blend-mode: overlay;
+      opacity:.35;
+      pointer-events:none;
+      z-index:5;
+    }
+    body::after{
+      content:"";
+      position:fixed; inset:-2px;
+      background:
+        radial-gradient(900px 600px at 50% 40%, rgba(0,0,0,0), rgba(0,0,0,.55)),
+        radial-gradient(1200px 900px at 50% 120%, rgba(0,0,0,0), rgba(0,0,0,.65));
+      pointer-events:none;
+      z-index:6;
+    }
+
+    .wrap{max-width:980px;margin:0 auto;padding:14px 12px 42px; position:relative; z-index:10;}
+    .topbar{
+      display:flex; align-items:center; justify-content:space-between; gap:12px;
+      padding:12px;
+      border:4px solid rgba(233,241,255,.95);
+      background: linear-gradient(180deg, rgba(18,18,38,.92), rgba(15,16,32,.88));
+      box-shadow: var(--shadow);
+    }
+    .brand{display:flex; align-items:center; gap:12px; min-width:240px}
+    .logo{
+      width:42px; height:42px;
+      border:4px solid rgba(233,241,255,.95);
+      background:
+        linear-gradient(90deg, rgba(0,229,255,.0), rgba(0,229,255,.22)),
+        repeating-linear-gradient(45deg, rgba(124,255,107,.25) 0 4px, rgba(0,0,0,0) 4px 8px);
+      box-shadow: var(--shadow2);
+    }
+    .title{line-height:1.05}
+    .title .h{font-weight:900; letter-spacing:1px; font-size:14px; text-shadow:2px 2px 0 rgba(0,0,0,.9)}
+    .title .s{font-size:11px; color:var(--muted); margin-top:6px}
+
+    .stats{display:flex; flex-wrap:wrap; gap:8px; justify-content:flex-end}
+    .pill{
+      display:flex; align-items:center; gap:8px;
+      padding:8px 10px;
+      border:3px solid rgba(233,241,255,.92);
+      background: rgba(10,10,20,.55);
+      box-shadow: var(--shadow2);
+      font-size:12px;
+      white-space:nowrap;
+    }
+    .pill b{font-size:13px}
+    .pill .dot,.pill .dot2,.pill .dot3,.pill .dot4{
+      width:10px; height:10px; border:2px solid rgba(233,241,255,.92);
+      background: var(--accent);
+    }
+    .pill .dot2{background: var(--good)}
+    .pill .dot3{background: var(--bad)}
+    .pill .dot4{background: var(--warn)}
+
+    .grid{display:grid; grid-template-columns: 1fr; gap:12px; margin-top:14px}
+    .card{
+      border:4px solid rgba(233,241,255,.95);
+      background: linear-gradient(180deg, rgba(18,18,38,.92), rgba(15,16,32,.90));
+      box-shadow: var(--shadow);
+    }
+    .card .head{
+      padding:12px;
+      border-bottom: 4px solid rgba(233,241,255,.85);
+      display:flex; align-items:flex-start; justify-content:space-between; gap:10px;
+    }
+    .card .head h2{
+      margin:0;
+      font-size:16px;
+      letter-spacing:1px;
+      text-shadow:2px 2px 0 rgba(0,0,0,.85);
+    }
+    .card .head p{margin:8px 0 0; font-size:12px; color:var(--muted)}
+    .card .body{padding:12px}
+
+    .btnrow{display:flex; flex-wrap:wrap; gap:10px; align-items:center}
+    .btn{
+      font-family:var(--pixel);
+      border:4px solid rgba(233,241,255,.95);
+      background: rgba(18,18,38,.92);
+      color:var(--ink);
+      padding:10px 12px;
+      cursor:pointer;
+      box-shadow: var(--shadow2);
+      text-shadow: 2px 2px 0 rgba(0,0,0,.85);
+      letter-spacing:.6px;
+      user-select:none;
+    }
+    .btn:hover{filter:brightness(1.08)}
+    .btn:active{transform: translate(3px,3px); box-shadow: 1px 1px 0 rgba(0,0,0,.85)}
+    .btn.small{padding:8px 10px; font-size:12px}
+    .btn.primary{
+      background: linear-gradient(180deg, rgba(0,229,255,.98), rgba(0,153,180,.98));
+      color:#071018;
+      border-color: rgba(233,241,255,.98);
+      text-shadow:none;
+      font-weight:900;
+    }
+    .btn.danger{
+      background: linear-gradient(180deg, rgba(255,59,77,.98), rgba(170,22,35,.98));
+      color:#170307;
+      border-color: rgba(233,241,255,.98);
+      text-shadow:none;
+      font-weight:900;
+    }
+    .btn.ghost{
+      background: transparent;
+      color: var(--ink);
+      border-color: rgba(233,241,255,.65);
+    }
+    .btn.disabled, .btn:disabled{
+      opacity:.5;
+      cursor:not-allowed;
+      transform:none;
+      box-shadow: none;
+    }
+
+    .note{
+      border:3px dashed rgba(233,241,255,.55);
+      background: rgba(10,10,20,.40);
+      padding:10px;
+      font-size:12px;
+      line-height:1.6;
+    }
+    .footer{margin-top:10px; color:var(--muted); font-size:11px; line-height:1.6}
+
+    .kpi{display:grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap:10px}
+    .kpi .box{
+      border:3px solid rgba(233,241,255,.9);
+      background: rgba(10,10,20,.55);
+      padding:10px;
+      box-shadow: var(--shadow2);
+    }
+    .kpi .box .t{font-size:11px; color:var(--muted)}
+    .kpi .box .v{font-size:18px; font-weight:900; margin-top:6px; text-shadow:2px 2px 0 rgba(0,0,0,.85)}
+
+    .chiprow{display:flex; flex-wrap:wrap; gap:8px; margin-top:10px}
+    .chip{
+      border:3px solid rgba(233,241,255,.75);
+      background: rgba(10,10,20,.35);
+      padding:8px 10px;
+      cursor:pointer;
+      box-shadow: var(--shadow2);
+      font-size:12px;
+      user-select:none;
+    }
+    .chip:hover{filter:brightness(1.1)}
+    .chip.on{
+      border-color: rgba(233,241,255,.98);
+      background: rgba(0,229,255,.18);
+      position:relative;
+    }
+    .chip.on::after{
+      content:"▶";
+      position:absolute;
+      right:8px; top:6px;
+      color:var(--accent);
+      text-shadow:2px 2px 0 rgba(0,0,0,.85);
+    }
+
+    .toggle{display:flex; flex-wrap:wrap; gap:10px; margin-top:12px; align-items:center}
+    .toggle label{display:flex; align-items:center; gap:8px; font-size:12px}
+    .toggle input[type="checkbox"]{width:18px; height:18px; accent-color: var(--accent)}
+    .toggle label.vol{gap:10px}
+    .toggle input[type="range"]{width:140px}
+
+    .qtitle{display:flex; align-items:center; justify-content:space-between; gap:10px}
+    .qtitle .badge{
+      display:inline-flex; align-items:center; gap:8px;
+      padding:8px 10px;
+      border:3px solid rgba(233,241,255,.9);
+      background: rgba(10,10,20,.55);
+      box-shadow: var(--shadow2);
+    }
+    .qtitle .badge .spark{
+      width:10px; height:10px;
+      border:2px solid rgba(233,241,255,.95);
+      background: var(--warn);
+      animation: blink 1s steps(2,end) infinite;
+    }
+    @keyframes blink{50%{opacity:.15}}
+    .qtext{
+      margin:12px 0 10px;
+      border:3px solid rgba(233,241,255,.9);
+      background: rgba(10,10,20,.55);
+      padding:12px;
+      font-size:14px;
+      line-height:1.6;
+      text-shadow:2px 2px 0 rgba(0,0,0,.85);
+    }
+
+    .typebox{display:flex; gap:10px; align-items:center; margin-top:10px}
+    .typebox input{
+      flex:1;
+      padding:10px 12px;
+      border:4px solid rgba(233,241,255,.9);
+      background: rgba(0,0,0,.35);
+      color:var(--ink);
+      font-family:var(--pixel);
+      box-shadow: var(--shadow2);
+      outline:none;
+    }
+    .typebox input:focus{border-color: rgba(0,229,255,.95)}
+    .choices{display:grid; grid-template-columns: 1fr; gap:10px; margin-top:10px}
+    @media (min-width:720px){ .choices{grid-template-columns: 1fr 1fr;} }
+
+    .choice{
+      font-family:var(--pixel);
+      border:4px solid rgba(233,241,255,.9);
+      background: rgba(18,18,38,.92);
+      color:var(--ink);
+      padding:12px 12px;
+      cursor:pointer;
+      box-shadow: var(--shadow2);
+      text-shadow:2px 2px 0 rgba(0,0,0,.85);
+      position:relative;
+      overflow:hidden;
+      min-height:52px;
+    }
+    .choice:hover{filter:brightness(1.08)}
+    .choice:active{transform: translate(3px,3px); box-shadow: 1px 1px 0 rgba(0,0,0,.85)}
+    .choice.correct{
+      border-color: rgba(233,241,255,.98);
+      background: rgba(124,255,107,.25);
+      animation: correctPop .6s steps(6,end) 1;
+    }
+    .choice.wrong{
+      border-color: rgba(233,241,255,.98);
+      background: rgba(255,59,77,.22);
+      animation: wrongBuzz .55s steps(4,end) 1;
+    }
+    .choice.correct::after, .choice.wrong::after{
+      content:"";
+      position:absolute; inset:-40px;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(255,255,255,.45), transparent 55%),
+        radial-gradient(circle at 80% 30%, rgba(255,255,255,.25), transparent 60%),
+        radial-gradient(circle at 40% 85%, rgba(255,255,255,.18), transparent 60%);
+      opacity:.65;
+      transform: rotate(12deg);
+      pointer-events:none;
+    }
+    @keyframes correctPop{
+      0%{transform: scale(1)}
+      30%{transform: scale(1.02)}
+      60%{transform: scale(1.00)}
+      100%{transform: scale(1.01)}
+    }
+    @keyframes wrongBuzz{
+      0%{transform: translateX(0)}
+      25%{transform: translateX(-4px)}
+      50%{transform: translateX(4px)}
+      75%{transform: translateX(-3px)}
+      100%{transform: translateX(0)}
+    }
+
+    .bar{
+      margin-top:12px;
+      height:18px;
+      border:3px solid rgba(233,241,255,.9);
+      background: rgba(0,0,0,.28);
+      box-shadow: var(--shadow2);
+      overflow:hidden;
+    }
+    .bar > div{
+      height:100%;
+      width:0%;
+      background:
+        repeating-linear-gradient(90deg, rgba(0,229,255,.95) 0 8px, rgba(124,255,107,.85) 8px 16px);
+      transition: width .25s steps(8,end);
+    }
+
+    .screen{display:none}
+    .screen.active{display:block}
+
+    .list{margin-top:12px; display:grid; gap:10px}
+    .li{
+      border:3px solid rgba(233,241,255,.85);
+      background: rgba(10,10,20,.45);
+      padding:10px;
+      box-shadow: var(--shadow2);
+    }
+    .li .k{font-weight:900}
+    .li .v{color:var(--muted); margin-top:6px; line-height:1.6}
+    .tiny{font-size:11px; color:var(--muted)}
+
+    /* Overlay modal */
+    .overlay{
+      position:fixed; inset:0;
+      background: rgba(0,0,0,.72);
+      display:none;
+      align-items:center;
+      justify-content:center;
+      padding:16px;
+      z-index:80;
+    }
+    .overlay.show{display:flex}
+    .modal{
+      width:min(760px, 100%);
+      border:4px solid rgba(233,241,255,.98);
+      background: linear-gradient(180deg, rgba(18,18,38,.96), rgba(15,16,32,.94));
+      box-shadow: 12px 12px 0 rgba(0,0,0,.90);
+    }
+    .modal .mhead{
+      padding:12px;
+      border-bottom:4px solid rgba(233,241,255,.85);
+      display:flex; align-items:center; justify-content:space-between; gap:10px;
+    }
+    .modal .mhead .result{display:flex; align-items:center; gap:12px}
+    .result .ico{
+      width:40px; height:40px;
+      display:grid; place-items:center;
+      border:4px solid rgba(233,241,255,.98);
+      box-shadow: var(--shadow2);
+      font-weight:900;
+      background: rgba(0,0,0,.25);
+    }
+    .ico.ok{background: rgba(124,255,107,.20)}
+    .ico.ng{background: rgba(255,59,77,.18)}
+    #modalResultText{font-size:16px; font-weight:900; letter-spacing:1px}
+    .modal .mbody{padding:12px}
+    .stamp{
+      border:4px solid rgba(233,241,255,.98);
+      background: rgba(0,0,0,.25);
+      box-shadow: var(--shadow2);
+      padding:10px 12px;
+      font-weight:900;
+      letter-spacing:1px;
+      font-size:20px;
+      text-align:center;
+      margin-bottom:10px;
+      text-shadow: 2px 2px 0 rgba(0,0,0,.85);
+    }
+    .overlay[data-result="ok"] .stamp{background: rgba(124,255,107,.22)}
+    .overlay[data-result="ng"] .stamp{background: rgba(255,59,77,.18)}
+    .explain{
+      border:3px dashed rgba(233,241,255,.55);
+      background: rgba(10,10,20,.40);
+      padding:10px;
+      line-height:1.7;
+      font-size:12px;
+    }
+    .explain .a{font-weight:900; margin-bottom:6px}
+
+    /* 8bit FX */
+    .screenFlash{
+      position:fixed; inset:0;
+      opacity:0;
+      pointer-events:none;
+      z-index:60;
+    }
+    .screenFlash.ok{background: rgba(124,255,107,.22)}
+    .screenFlash.ng{background: rgba(255,59,77,.22)}
+    .screenFlash.go{animation: flash .28s steps(4,end) 1}
+    @keyframes flash{
+      0%{opacity:0}
+      35%{opacity:1}
+      100%{opacity:0}
+    }
+
+    .announce{
+      position:fixed;
+      left:50%; top:18%;
+      transform: translate(-50%, -50%) scale(0.9);
+      opacity:0;
+      pointer-events:none;
+      z-index:70;
+      padding:14px 16px;
+      border:4px solid rgba(233,241,255,.98);
+      background: rgba(0,0,0,.35);
+      box-shadow: 12px 12px 0 rgba(0,0,0,.9);
+      text-align:center;
+      min-width:min(720px, calc(100vw - 24px));
+      text-shadow: 2px 2px 0 rgba(0,0,0,.9);
+      white-space:pre-line;
+    }
+    .announce.ok{border-color: rgba(233,241,255,.98); background: rgba(124,255,107,.18)}
+    .announce.ng{border-color: rgba(233,241,255,.98); background: rgba(255,59,77,.16)}
+    .announce.show{animation: announce .75s steps(10,end) 1}
+    @keyframes announce{
+      0%{opacity:0; transform: translate(-50%, -50%) scale(0.85)}
+      15%{opacity:1; transform: translate(-50%, -50%) scale(1.05)}
+      45%{opacity:1; transform: translate(-50%, -50%) scale(1)}
+      100%{opacity:0; transform: translate(-50%, -50%) scale(.98)}
+    }
+
+    .fxLayer{position:fixed; inset:0; pointer-events:none; z-index:65}
+    .px{
+      position:absolute;
+      width:10px; height:10px;
+      border:2px solid rgba(233,241,255,.9);
+      background: var(--accent);
+      box-shadow: 2px 2px 0 rgba(0,0,0,.85);
+      transform: translate(0,0);
+      opacity:1;
+      animation: pxBurst .9s linear 1;
+    }
+    .px.good{background: var(--good)}
+    .px.bad{background: var(--bad)}
+    @keyframes pxBurst{
+      0%{transform: translate(0,0) scale(1); opacity:1}
+      100%{transform: translate(var(--dx), var(--dy)) scale(.55); opacity:0}
+    }
+
+    .wrap.shake{animation: shake .35s steps(6,end) 1}
+    @keyframes shake{
+      0%{transform: translateX(0)}
+      20%{transform: translateX(-6px)}
+      40%{transform: translateX(6px)}
+      60%{transform: translateX(-5px)}
+      80%{transform: translateX(5px)}
+      100%{transform: translateX(0)}
+    }
+
+  </style>
+</head>
+<body class="theme8bit">
+  <div class="wrap">
+    <div class="topbar">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <div class="title">
+          <div class="h">AFRICA & OCEANIA QUEST</div>
+          <div class="s">凜太郎の地理アーケード（アフリカ・オセアニア）</div>
+        </div>
+      </div>
+      <div class="stats">
+        <div class="pill"><span class="dot"></span>スコア <b id="statScore">0</b></div>
+        <div class="pill"><span class="dot2"></span>れんぞく正解 <b id="statStreak">0</b></div>
+        <div class="pill"><span class="dot3"></span>HP <b id="statHp">3</b></div>
+        <div class="pill"><span class="dot4"></span>のこり <b id="statLeft">-</b></div>
+      </div>
+    </div>
+
+    <div class="grid">
+      <!-- MAIN -->
+      <div class="card">
+        <div class="head">
+          <div>
+            <h2 id="screenTitle">スタート</h2>
+            <p id="screenSub">地理の知識を“ゲーム”で固める！</p>
+          </div>
+          <div class="btnrow">
+            <button class="btn small ghost" id="btnToStart" title="スタート画面へ">🏠</button>
+            <button class="btn small ghost" id="btnToBook" title="図鑑">📚</button>
+          </div>
+        </div>
+        <div class="body">
+          <!-- START SCREEN -->
+          <div class="screen active" id="screenStart">
+            <div class="kpi">
+              <div class="box">
+                <div class="t">ベストスコア</div>
+                <div class="v" id="bestScore">0</div>
+              </div>
+              <div class="box">
+                <div class="t">ベストれんぞく</div>
+                <div class="v" id="bestStreak">0</div>
+              </div>
+              <div class="box">
+                <div class="t">図鑑（覚えた）</div>
+                <div class="v" id="bookCount">0</div>
+              </div>
+            </div>
+
+            <div class="note">
+              ルール：正解でスコアUP。まちがえるとHPが減る。5問ごとに<strong>ボス</strong>（高得点・タイム付き）が来る。<br/>
+              ヒントは<strong>3回</strong>、50:50は<strong>2回</strong>まで。
+            </div>
+
+            <div class="chiprow" aria-label="地域">
+              <div class="chip on" data-region="mix">ミックス</div>
+              <div class="chip" data-region="Africa">アフリカ</div>
+              <div class="chip" data-region="Oceania">オセアニア</div>
+            </div>
+            <div class="chiprow" aria-label="難易度">
+              <div class="chip on" data-diff="E">かんたん</div>
+              <div class="chip" data-diff="N">ふつう</div>
+              <div class="chip" data-diff="H">むずかしい</div>
+            </div>
+            <div class="chiprow" aria-label="出題モード">
+              <div class="chip on" data-mode="mix">ミックス</div>
+              <div class="chip" data-mode="mcq">4たく中心</div>
+              <div class="chip" data-mode="type">入力中心</div>
+            </div>
+
+            <div class="toggle">
+              <label><input type="checkbox" id="optSound" checked /> サウンド</label>
+              <label><input type="checkbox" id="optBgm" checked /> BGM</label>
+              <label><input type="checkbox" id="optSfx" checked /> 効果音</label>
+              <label><input type="checkbox" id="optTimer" checked /> タイマー</label>
+              <label class="vol">音量 <input type="range" id="optVol" min="0" max="100" value="45" /></label>
+            </div>
+
+            <div class="btnrow" style="margin-top:12px;">
+              <button class="btn primary" id="btnStart">▶ ゲーム開始</button>
+              <button class="btn" id="btnPractice">🧪 練習（まちがいだけ）</button>
+              <button class="btn danger" id="btnReset">🧹 記録リセット</button>
+            </div>
+
+            <div class="footer">
+              ※ブラウザでそのまま動きます（オフラインOK）。<br/>
+              ※答えは少しでも違うと不正解になることがあるので、入力モードはゆっくり正確に！
+            </div>
+          </div>
+
+          <!-- GAME SCREEN -->
+          <div class="screen" id="screenGame">
+            <div class="qtitle">
+              <div id="qMeta">
+                <span class="badge"><span class="spark"></span><span id="badgeText">STAGE</span></span>
+              </div>
+              <div class="btnrow">
+                <button class="btn small" id="btnHint">💡 ヒント <span id="hintLeft">(3)</span></button>
+                <button class="btn small" id="btn5050">✂ 50:50 <span id="fiftyLeft">(2)</span></button>
+              </div>
+            </div>
+
+            <div class="qtext" id="qText">問題</div>
+
+            <div class="typebox" id="typeBox" style="display:none;">
+              <input id="typeInput" placeholder="ここに入力（例：ナイル川）" autocomplete="off" />
+              <button class="btn primary" id="btnTypeSubmit">決定</button>
+            </div>
+
+            <div class="choices" id="choices"></div>
+
+            <div class="bar" aria-label="進みぐあい"><div id="progressBar"></div></div>
+            <div class="note" id="hintArea" style="display:none;"></div>
+            <div class="note" id="timerArea" style="display:none;"></div>
+          </div>
+
+          <!-- SUMMARY SCREEN -->
+          <div class="screen" id="screenSummary">
+            <div class="kpi">
+              <div class="box">
+                <div class="t">スコア</div>
+                <div class="v" id="sumScore">0</div>
+              </div>
+              <div class="box">
+                <div class="t">正解数</div>
+                <div class="v" id="sumCorrect">0</div>
+              </div>
+              <div class="box">
+                <div class="t">れんぞく最大</div>
+                <div class="v" id="sumMaxStreak">0</div>
+              </div>
+            </div>
+
+            <div class="note" id="sumMsg" style="margin-top:10px;"></div>
+
+            <div class="btnrow" style="margin-top:12px;">
+              <button class="btn primary" id="btnRetry">↻ もう一回</button>
+              <button class="btn" id="btnReviewWrong">🧠 まちがい復習</button>
+              <button class="btn" id="btnToBook2">📚 図鑑を見る</button>
+            </div>
+
+            <div class="list" id="wrongList"></div>
+          </div>
+
+          <!-- BOOK SCREEN -->
+          <div class="screen" id="screenBook">
+            <div class="note">
+              図鑑は「正解した用語」がたまる。テスト前はここを見返すと効率がいい。<br/>
+              ※保存はこのPC（ブラウザ）だけ。
+            </div>
+            <div class="btnrow" style="margin-top:12px;">
+              <button class="btn primary" id="btnBookBack">↩ 戻る</button>
+              <button class="btn danger" id="btnBookClear">🗑 図鑑クリア</button>
+            </div>
+            <div class="list" id="bookList"></div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- SIDE PANEL -->
+      <div class="card">
+        <div class="head">
+          <div>
+            <h2>ガイド</h2>
+            <p>プレイしながら覚えるコツ</p>
+          </div>
+        </div>
+        <div class="body">
+          <div class="li">
+            <div class="k">① まちがえた問題は“図鑑”に残す</div>
+            <div class="v">「まちがい復習」を1回やるだけで定着が早い。</div>
+          </div>
+          <div class="li">
+            <div class="k">② 4択→入力の順で強化</div>
+            <div class="v">最初は4択で形を覚えて、仕上げは入力で“書ける状態”に。</div>
+          </div>
+          <div class="li">
+            <div class="k">③ ボスは時間との勝負</div>
+            <div class="v">ボスは高得点。落ち着いて、ヒントを惜しまない。</div>
+          </div>
+          <div class="li">
+            <div class="k">ショートカット</div>
+            <div class="v">Enter：入力の決定 / Esc：ヒントを閉じる（出てる時）</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 8bit FX layers -->
+  <div id="screenFlash" class="screenFlash" aria-hidden="true"></div>
+  <div id="fxLayer" class="fxLayer" aria-hidden="true"></div>
+  <div id="announce" class="announce" aria-hidden="true"></div>
+
+  <!-- RESULT MODAL -->
+  <div class="overlay" id="overlay">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="mhead">
+        <div class="result" id="modalTitle">
+          <div class="ico" id="modalIco">!</div>
+          <div>
+            <div id="modalResultText">結果</div>
+            <div class="tiny" id="modalSubText">つぎへ進もう</div>
+          </div>
+        </div>
+        <button class="btn small ghost" id="btnCloseOverlay">✕</button>
+      </div>
+      <div class="mbody">
+        <div class="stamp" id="modalStamp">READY</div>
+        <div class="explain">
+          <div class="a">正解：<span id="modalAnswer">-</span></div>
+          <div id="modalExplain">-</div>
+        </div>
+        <div class="btnrow" style="margin-top:12px;">
+          <button class="btn primary" id="btnNext">次へ ▶</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script>
+
+(() => {
+  "use strict";
+
+  const QUESTIONS = [{"region": "Africa", "type": "type", "prompt": "エジプトを流れ、長さが世界一とされる川は？", "answer": "ナイル川", "choices": [], "hint": "エジプト文明が栄えた川。", "explain": "ナイル川の流域で古代のエジプト文明が栄えた。", "alts": [], "difficulty": "N", "tags": []}, {"region": "Africa", "type": "mcq", "prompt": "アフリカ大陸北部に広がる世界最大の砂漠は？", "answer": "サハラ砂漠", "choices": ["サハラ砂漠", "ゴビ砂漠", "カラハリ砂漠", "タクラマカン砂漠"], "hint": "北アフリカに広い。", "explain": "サハラ砂漠は世界最大の砂漠。", "alts": [], "difficulty": "N", "tags": []}, {"region": "Africa", "type": "mcq", "prompt": "サハラ砂漠の南側を東西に長くのびる乾燥地域は？", "answer": "サヘル", "choices": ["サヘル", "アマゾン", "サバナ", "モンスーン"], "hint": "砂漠の“縁（ふち）”のような帯。", "explain": "サヘルでは砂漠化が問題になりやすい。", "alts": [], "difficulty": "N", "tags": []}, {"region": "Africa", "type": "mcq", "prompt": "サヘルで進みやすい問題として正しいのは？", "answer": "砂漠化", "choices": ["砂漠化", "氷河化", "地すべり", "台風の巨大化"], "hint": "土地がやせて、植物が育ちにくくなる。", "explain": "人口増加にともなう過剰耕作・過剰放牧などで砂漠化が進む。", "alts": [], "difficulty": "N", "tags": []}, {"region": "Africa", "type": "mcq", "prompt": "ギニア湾の沿岸部で、かつて取り引きされたものとして正しい組み合わせは？", "answer": "奴隷・金・象牙・穀物", "choices": ["奴隷・金・象牙・穀物", "石油・ガス・鉄鉱石・自動車", "羊毛・小麦・牛肉・木材", "米・小麦・石炭・原油"], "hint": "ヨーロッパ人が進出した時代の取引。", "explain": "ギニア湾沿岸では奴隷貿易などが行われた。", "alts": [], "difficulty": "H", "tags": []}, {"region": "Africa", "type": "mcq", "prompt": "アフリカの気候帯は、赤道を中心に南北ほぼ対称に分布する。赤道付近→乾燥帯→？", "answer": "温帯", "choices": ["温帯", "冷帯", "寒帯", "高山帯"], "hint": "地中海沿岸など。", "explain": "アフリカは熱帯→乾燥帯→温帯の並びが基本。", "alts": [], "difficulty": "N", "tags": []}, {"region": "Africa", "type": "mcq", "prompt": "赤道の緯度は？", "answer": "0度", "choices": ["0度", "30度", "90度", "180度"], "hint": "北緯でも南緯でもない。", "explain": "赤道は緯度0度。", "alts": [], "difficulty": "N", "tags": []}, {"region": "Africa", "type": "mcq", "prompt": "本初子午線の経度は？", "answer": "0度", "choices": ["0度", "15度", "90度", "135度"], "hint": "経線の基準。", "explain": "本初子午線は経度0度。", "alts": [], "difficulty": "N", "tags": []}, {"region": "Africa", "type": "mcq", "prompt": "19世紀末までに（エチオピアとリベリアを除き）アフリカのほぼ全域はヨーロッパ諸国の何になった？", "answer": "植民地", "choices": ["植民地", "自治領", "連邦", "保護国"], "hint": "支配されていた。", "explain": "多くが植民地支配を受け、第二次世界大戦後に独立が進んだ。", "alts": [], "difficulty": "N", "tags": []}, {"region": "Africa", "type": "type", "prompt": "1960年は17か国が独立したため、何と呼ばれた？（〇〇の年）", "answer": "アフリカの年", "choices": [], "hint": "そのままの言い方。", "explain": "1960年は『アフリカの年』と呼ばれた。", "alts": [], "difficulty": "H", "tags": []}, {"region": "Africa", "type": "mcq", "prompt": "森林を焼いて灰を肥料にして作物を育てる農業は？", "answer": "焼畑農業", "choices": ["焼畑農業", "酪農", "施設園芸", "稲作"], "hint": "熱帯で見られる伝統的な方法。", "explain": "焼いてできた灰を肥料にする。", "alts": [], "difficulty": "N", "tags": []}, {"region": "Africa", "type": "mcq", "prompt": "乾燥帯で草や水を求めて移動しながら家畜を飼うのは？", "answer": "遊牧", "choices": ["遊牧", "定住農業", "水産養殖", "果樹園芸"], "hint": "移動しながら。", "explain": "やぎや羊などを連れて移動する。", "alts": [], "difficulty": "N", "tags": []}, {"region": "Africa", "type": "mcq", "prompt": "特定の輸出用作物を栽培する大農園を何という？", "answer": "プランテーション", "choices": ["プランテーション", "コンビナート", "テラス農業", "段々畑"], "hint": "植民地時代につくられた。", "explain": "輸出向け作物（例：カカオ豆、コーヒー）を栽培する大農園。", "alts": [], "difficulty": "N", "tags": []}, {"region": "Africa", "type": "mcq", "prompt": "ナイジェリアの主要な輸出品として最も典型的なのは？", "answer": "石油", "choices": ["石油", "銅", "茶", "ダイヤモンド"], "hint": "地下資源。", "explain": "ナイジェリアは石油の輸出が大きい。", "alts": [], "difficulty": "N", "tags": []}, {"region": "Africa", "type": "mcq", "prompt": "コートジボワールの主要な輸出品として有名なのは？", "answer": "カカオ豆", "choices": ["カカオ豆", "羊毛", "鉄鉱石", "小麦"], "hint": "チョコの原料。", "explain": "コートジボワールはカカオ豆の生産・輸出で知られる。", "alts": [], "difficulty": "N", "tags": []}, {"region": "Africa", "type": "mcq", "prompt": "ザンビアの主要輸出品として代表的なのは？", "answer": "銅", "choices": ["銅", "石炭", "石油", "米"], "hint": "金属。", "explain": "ザンビアは銅の輸出に頼る。", "alts": [], "difficulty": "N", "tags": []}, {"region": "Africa", "type": "mcq", "prompt": "ボツワナの主要輸出品として代表的なのは？", "answer": "ダイヤモンド", "choices": ["ダイヤモンド", "自動車", "天然ゴム", "コーヒー"], "hint": "宝石。", "explain": "ボツワナはダイヤモンドの輸出が大きい。", "alts": [], "difficulty": "N", "tags": []}, {"region": "Africa", "type": "mcq", "prompt": "ケニアの主要輸出品として代表的なのは？", "answer": "茶", "choices": ["茶", "石油", "銅", "鉄鉱石"], "hint": "飲み物。", "explain": "ケニアは茶の輸出が多い。", "alts": [], "difficulty": "N", "tags": []}, {"region": "Africa", "type": "mcq", "prompt": "少ない種類の農作物や鉱産資源の輸出に頼る経済を何という？", "answer": "モノカルチャー経済", "choices": ["モノカルチャー経済", "自給自足経済", "社会主義経済", "計画経済"], "hint": "“一種類に偏る”イメージ。", "explain": "天候や景気で取引価格が変わりやすく、収入が安定しにくい。", "alts": [], "difficulty": "N", "tags": []}, {"region": "Africa", "type": "mcq", "prompt": "モノカルチャー経済が不安定になりやすい主な理由は？", "answer": "価格が変動しやすいから", "choices": ["価格が変動しやすいから", "人口が減るから", "工業製品の輸入がゼロになるから", "雨が全く降らないから"], "hint": "輸出品の値段が上下する。", "explain": "天候や景気で取引価格が動く→収入が安定しない。", "alts": [], "difficulty": "H", "tags": []}, {"region": "Africa", "type": "mcq", "prompt": "発展途上国でつくられた農産物などを適正な価格で取引するしくみは？", "answer": "フェアトレード", "choices": ["フェアトレード", "フリートレード", "リサイクル", "カルテル"], "hint": "“公正な取引”。", "explain": "適正な価格で取引し、生産者の生活を支えようとする取り組み。", "alts": [], "difficulty": "N", "tags": []}, {"region": "Africa", "type": "mcq", "prompt": "賃金の安い仕事をする人々が、簡単なつくりの家に住む居住地区を何という？", "answer": "スラム", "choices": ["スラム", "ニュータウン", "首都圏", "工業団地"], "hint": "都市問題。", "explain": "急激な都市化でインフラ整備が追いつかず生まれやすい。", "alts": [], "difficulty": "H", "tags": []}, {"region": "Africa", "type": "mcq", "prompt": "アフリカ諸国が問題を共有し解決を共同で考えるため、2002年に結成された組織（アルファベット）は？", "answer": "AU", "choices": ["AU", "EU", "UN", "ASEAN"], "hint": "African Union。", "explain": "AUはアフリカ連合。", "alts": [], "difficulty": "H", "tags": []}, {"region": "Africa", "type": "mcq", "prompt": "井戸掘りなど、民間団体に技術指導を行う非政府組織（アルファベット）は？", "answer": "NGO", "choices": ["NGO", "GDP", "ODA", "WTO"], "hint": "政府ではない団体。", "explain": "NGOは非政府組織。", "alts": [], "difficulty": "H", "tags": []}, {"region": "Africa", "type": "mcq", "prompt": "先進国の政府が発展途上国に行う援助（アルファベット）は？", "answer": "ODA", "choices": ["ODA", "NPO", "IMF", "WHO"], "hint": "政府が行う援助。", "explain": "ODAは政府開発援助。", "alts": [], "difficulty": "H", "tags": []}, {"region": "Africa", "type": "mcq", "prompt": "赤道直下のコンゴ盆地やギニア湾岸に多い、1年中雨が多い気候は？", "answer": "熱帯雨林気候", "choices": ["熱帯雨林気候", "サバナ気候", "地中海性気候", "ツンドラ気候"], "hint": "森がしげる。", "explain": "熱帯の中でも一年中雨が多い。", "alts": [], "difficulty": "H", "tags": []}, {"region": "Africa", "type": "mcq", "prompt": "雨季と乾季がある熱帯の気候は？", "answer": "サバナ気候", "choices": ["サバナ気候", "温帯湿潤気候", "砂漠気候", "亜寒帯"], "hint": "草原が広がる地域。", "explain": "熱帯雨林の周辺に分布し、雨季と乾季がある。", "alts": [], "difficulty": "H", "tags": []}, {"region": "Africa", "type": "mcq", "prompt": "エチオピア高原のように赤道付近でも涼しいのは何気候に当たる？", "answer": "高山気候", "choices": ["高山気候", "乾燥気候", "冷帯", "寒帯"], "hint": "標高が高い。", "explain": "標高が高いと気温が下がる。", "alts": [], "difficulty": "H", "tags": []}, {"region": "Africa", "type": "mcq", "prompt": "人口増加に生産が追いつかず、干ばつや砂漠化の影響で起きやすい問題は？", "answer": "食料不足", "choices": ["食料不足", "過冷却", "地震の増加", "森林限界の上昇"], "hint": "食べ物が足りない。", "explain": "輸入や国際機関の支援に頼る国もある。", "alts": [], "difficulty": "H", "tags": []}, {"region": "Africa", "type": "mcq", "prompt": "栄養不足などで抵抗力が弱い地域で問題になりやすい病気として正しい組み合わせは？", "answer": "マラリアとエイズ", "choices": ["マラリアとエイズ", "花粉症と虫歯", "インフルエンザと水ぼうそう", "骨折とねんざ"], "hint": "感染症。", "explain": "抵抗力が弱いと死亡が増えることも。", "alts": [], "difficulty": "H", "tags": []}, {"region": "Oceania", "type": "mcq", "prompt": "オセアニアの島々の多くは火山島と、もう1つは何でできた島？", "answer": "サンゴ礁の島", "choices": ["サンゴ礁の島", "氷河の島", "砂丘の島", "干拓でできた島"], "hint": "海の生き物が作る。", "explain": "サンゴ礁が堆積してできた島が多い。", "alts": [], "difficulty": "N", "tags": []}, {"region": "Oceania", "type": "mcq", "prompt": "ツバルなどのサンゴ礁の島々が、地球温暖化で直面している危機は？", "answer": "水没", "choices": ["水没", "噴火", "砂漠化", "凍結"], "hint": "海面が上がる。", "explain": "地球温暖化→海面上昇→標高の低い島が水没の危機。", "alts": [], "difficulty": "N", "tags": []}, {"region": "Oceania", "type": "mcq", "prompt": "オーストラリアの先住民は？", "answer": "アボリジニ", "choices": ["アボリジニ", "マオリ", "イヌイット", "マサイ"], "hint": "ウルルが聖地。", "explain": "オーストラリアの先住民はアボリジニ。", "alts": [], "difficulty": "N", "tags": []}, {"region": "Oceania", "type": "mcq", "prompt": "ニュージーランドの先住民は？", "answer": "マオリ", "choices": ["マオリ", "アボリジニ", "ケルト", "ベルベル"], "hint": "ハカで有名。", "explain": "ニュージーランドの先住民はマオリ。", "alts": [], "difficulty": "N", "tags": []}, {"region": "Oceania", "type": "mcq", "prompt": "マオリの出陣前におどる勇壮なおどりは？", "answer": "ハカ", "choices": ["ハカ", "サンバ", "フラ", "盆踊り"], "hint": "ラグビーでも見たことあるかも。", "explain": "ハカはマオリの伝統的なおどり。", "alts": [], "difficulty": "N", "tags": []}, {"region": "Oceania", "type": "type", "prompt": "アボリジニの聖地で、世界で2番目に大きい一枚岩は？（カタカナ/カッコ内どちらでも可）", "answer": "ウルル", "choices": [], "hint": "別名：エアーズロック。", "explain": "ウルル（エアーズロック）はアボリジニの聖地。", "alts": ["エアーズロック", "ウルル(エアーズロック)", "ウルル（エアーズロック）", "Uluru"], "difficulty": "H", "tags": []}, {"region": "Oceania", "type": "mcq", "prompt": "オーストラリアやニュージーランドの国旗に共通して描かれている国の国旗は？", "answer": "イギリス", "choices": ["イギリス", "フランス", "アメリカ", "中国"], "hint": "かつての植民地。", "explain": "かつてイギリスの植民地だったなごり。", "alts": [], "difficulty": "N", "tags": []}, {"region": "Oceania", "type": "mcq", "prompt": "20世紀初め〜1970年代まで、ヨーロッパ系以外の移民を制限した政策は？", "answer": "白豪主義", "choices": ["白豪主義", "鎖国", "南北戦争", "文化大革命"], "hint": "“白人”を優先するイメージ。", "explain": "ヨーロッパ系以外の移民を制限する政策。", "alts": [], "difficulty": "N", "tags": []}, {"region": "Oceania", "type": "mcq", "prompt": "白豪主義が撤廃された後、特に増加した移民の出身州は？", "answer": "アジア州", "choices": ["アジア州", "ヨーロッパ州", "南極州", "北アメリカ州"], "hint": "近い地域との結びつきが強くなった。", "explain": "アジアとの結びつきが強まり、アジアからの移民が増えた。", "alts": [], "difficulty": "H", "tags": []}, {"region": "Oceania", "type": "mcq", "prompt": "多様な民族が共存し、互いの文化を尊重する社会を何という？", "answer": "多文化社会", "choices": ["多文化社会", "封建社会", "工業社会", "狩猟社会"], "hint": "漢字5字。", "explain": "それぞれの文化を尊重する社会。", "alts": [], "difficulty": "N", "tags": []}, {"region": "Oceania", "type": "mcq", "prompt": "オセアニアの地域区分：ポリネシア、メラネシア、もう1つは？", "answer": "ミクロネシア", "choices": ["ミクロネシア", "マグレブ", "スカンディナビア", "メソポタミア"], "hint": "小さな島々が多い。", "explain": "オセアニアの地域区分はポリネシア・メラネシア・ミクロネシア。", "alts": [], "difficulty": "H", "tags": []}, {"region": "Oceania", "type": "mcq", "prompt": "オーストラリアの首都は？", "answer": "キャンベラ", "choices": ["キャンベラ", "シドニー", "メルボルン", "ブリスベン"], "hint": "最大都市ではない。", "explain": "オーストラリアの首都はキャンベラ。", "alts": [], "difficulty": "N", "tags": []}, {"region": "Oceania", "type": "mcq", "prompt": "ニュージーランドの首都は？", "answer": "ウェリントン", "choices": ["ウェリントン", "オークランド", "クライストチャーチ", "ハミルトン"], "hint": "北島の南端付近。", "explain": "ニュージーランドの首都はウェリントン。", "alts": [], "difficulty": "N", "tags": []}, {"region": "Oceania", "type": "mcq", "prompt": "オセアニアの国：パプアニューギニアはどこに近い？（だいたいでOK）", "answer": "オーストラリアの北", "choices": ["オーストラリアの北", "ヨーロッパの西", "南アメリカの東", "北極の近く"], "hint": "ニューギニア島。", "explain": "パプアニューギニアはオーストラリア北方のニューギニア島東部。", "alts": [], "difficulty": "H", "tags": []}, {"region": "Oceania", "type": "mcq", "prompt": "世界最大級のサンゴ礁で、オーストラリア北東岸に広がるのは？", "answer": "グレートバリアリーフ", "choices": ["グレートバリアリーフ", "マリアナ海溝", "バルト海", "ナイルデルタ"], "hint": "観光でも有名。", "explain": "世界最大のサンゴ礁地帯。", "alts": [], "difficulty": "N", "tags": []}, {"region": "Oceania", "type": "mcq", "prompt": "オーストラリア大陸東部に連なる山脈は？", "answer": "グレートディバイディング山脈", "choices": ["グレートディバイディング山脈", "アルプス山脈", "アンデス山脈", "アトラス山脈"], "hint": "東側に長い山脈。", "explain": "大陸の東に連なる山脈。", "alts": [], "difficulty": "H", "tags": []}, {"region": "Oceania", "type": "mcq", "prompt": "内陸部に広がる砂漠の例として正しいのは？", "answer": "グレートビクトリア砂漠", "choices": ["グレートビクトリア砂漠", "サハラ砂漠", "ゴビ砂漠", "アラビア砂漠"], "hint": "オーストラリア内陸。", "explain": "オーストラリアの内陸部の砂漠。", "alts": [], "difficulty": "H", "tags": []}, {"region": "Oceania", "type": "mcq", "prompt": "乾燥地帯に広がる大きな盆地（グレートアーテジアン盆地とも）は？", "answer": "大鑽井盆地", "choices": ["大鑽井盆地", "コンゴ盆地", "タリム盆地", "ボルガ盆地"], "hint": "地下水でも有名。", "explain": "大鑽井（だいさんせい）盆地はグレートアーテジアン盆地。", "alts": [], "difficulty": "H", "tags": []}, {"region": "Oceania", "type": "mcq", "prompt": "オーストラリアの大部分の気候帯は？（〇〇帯）", "answer": "乾燥帯", "choices": ["乾燥帯", "熱帯", "冷帯", "寒帯"], "hint": "“乾燥大陸”とも。", "explain": "乾燥帯が広く、乾燥大陸と呼ばれる。", "alts": [], "difficulty": "N", "tags": []}, {"region": "Oceania", "type": "mcq", "prompt": "オーストラリアの人口が集中しやすいのは、降水量が比較的（　）東部と南西部の海岸部。", "answer": "多い", "choices": ["多い", "少ない", "ゼロ", "変わらない"], "hint": "水が大事。", "explain": "雨が比較的多い海岸部に人口が集中。", "alts": [], "difficulty": "H", "tags": []}, {"region": "Oceania", "type": "mcq", "prompt": "乾燥に強く、大鑽井盆地などで多く飼育される家畜は？", "answer": "羊", "choices": ["羊", "牛", "豚", "馬"], "hint": "羊毛も有名。", "explain": "雨が少ない気候が羊の飼育に適している。", "alts": [], "difficulty": "N", "tags": []}, {"region": "Oceania", "type": "mcq", "prompt": "降水量がやや多い北東部〜北部で放牧が行われる家畜は？", "answer": "牛", "choices": ["牛", "羊", "にわとり", "らくだ"], "hint": "オージービーフ。", "explain": "牛の放牧が行われ、牛肉が輸出される。", "alts": [], "difficulty": "N", "tags": []}, {"region": "Oceania", "type": "mcq", "prompt": "オーストラリア産の牛肉の呼び名は？", "answer": "オージービーフ", "choices": ["オージービーフ", "神戸ビーフ", "アンガスビーフ", "和牛"], "hint": "Aussie。", "explain": "日本などへ輸出される。", "alts": [], "difficulty": "H", "tags": []}, {"region": "Oceania", "type": "mcq", "prompt": "『小麦などの作物栽培＋羊の飼育』を組み合わせた農業地域は？", "answer": "小麦と羊", "choices": ["小麦と羊", "酪農", "稲作", "果樹園芸"], "hint": "内陸のやや雨がある地域。", "explain": "小麦の栽培と羊の飼育を組み合わせる。", "alts": [], "difficulty": "H", "tags": []}, {"region": "Oceania", "type": "mcq", "prompt": "オーストラリアで農牧業に適していない地域はどんな地域？（漢字2字）", "answer": "砂漠", "choices": ["砂漠", "湿地", "氷河", "火山"], "hint": "雨が極端に少ない。", "explain": "降水量が極端に少なく砂漠が広がる。", "alts": [], "difficulty": "N", "tags": []}, {"region": "Oceania", "type": "mcq", "prompt": "オーストラリアの鉱山で、坑道を作らず地表から掘りとる方法は？", "answer": "露天掘り", "choices": ["露天掘り", "坑内掘り", "水田掘り", "棚田掘り"], "hint": "地面を直接けずる。", "explain": "大規模で効率よく採掘できる。", "alts": [], "difficulty": "H", "tags": []}, {"region": "Oceania", "type": "mcq", "prompt": "オーストラリア西部で多く産出する鉱産資源は？", "answer": "鉄鉱石", "choices": ["鉄鉱石", "石炭", "カカオ豆", "茶"], "hint": "金属の原料。", "explain": "鉄鉱石は西部で多い。", "alts": [], "difficulty": "H", "tags": []}, {"region": "Oceania", "type": "mcq", "prompt": "オーストラリア東部（山脈の東側）で多く産出する鉱産資源は？", "answer": "石炭", "choices": ["石炭", "鉄鉱石", "ダイヤモンド", "金"], "hint": "発電にも使う。", "explain": "石炭は東部で多い。", "alts": [], "difficulty": "H", "tags": []}, {"region": "Oceania", "type": "mcq", "prompt": "1960年代半ばまで最大の輸出相手国だったが、現在は最大ではない国は？", "answer": "イギリス", "choices": ["イギリス", "中国", "日本", "インド"], "hint": "かつての植民地関係。", "explain": "現在は中国が最大の輸出相手国。", "alts": [], "difficulty": "H", "tags": []}, {"region": "Oceania", "type": "mcq", "prompt": "現在、オーストラリアの最大の輸出相手国としてよく挙げられる国は？", "answer": "中国", "choices": ["中国", "イギリス", "ブラジル", "エジプト"], "hint": "近年の変化。", "explain": "近年は中国向けの資源輸出が大きい。", "alts": [], "difficulty": "H", "tags": []}, {"region": "Oceania", "type": "mcq", "prompt": "輸出品の変化：以前は約4割を占めたが、近年割合が下がった農産物は？", "answer": "羊毛", "choices": ["羊毛", "カカオ豆", "米", "コーヒー"], "hint": "羊から取れる。", "explain": "近年は鉄鉱石など地下資源の割合が高い。", "alts": [], "difficulty": "H", "tags": []}, {"region": "Oceania", "type": "mcq", "prompt": "輸出品の変化：近年割合が高くなった地下資源の代表は？", "answer": "鉄鉱石", "choices": ["鉄鉱石", "茶", "天然ゴム", "花"], "hint": "金属の原料。", "explain": "鉄鉱石や石炭などの割合が高くなる。", "alts": [], "difficulty": "H", "tags": []}];
+
+  // ---------- storage ----------
+  const KEY = "rintaro_geo_arcade_v1";
+  const defaultSave = {
+    bestScore: 0,
+    bestStreak: 0,
+    book: {},      // term => {term, explain, region, last}
+    wrongBank: []    // array of question ids user got wrong (recent)
+  };
+
+  function loadSave() {
+    try {
+      const raw = localStorage.getItem(KEY);
+      if (!raw) return structuredClone(defaultSave);
+      const data = JSON.parse(raw);
+      return Object.assign(structuredClone(defaultSave), data);
+    } catch {
+      return structuredClone(defaultSave);
+    }
+  }
+  function saveSave() {
+    localStorage.setItem(KEY, JSON.stringify(SAVE));
+  }
+  let SAVE = loadSave();
+
+  // ---------- elements ----------
+  const el = (id) => document.getElementById(id);
+
+  const screenTitle = el("screenTitle");
+  const screenSub   = el("screenSub");
+
+  const screens = {
+    start: el("screenStart"),
+    game: el("screenGame"),
+    summary: el("screenSummary"),
+    book: el("screenBook"),
+  };
+
+  const statScore = el("statScore");
+  const statStreak = el("statStreak");
+  const statHp = el("statHp");
+  const statLeft = el("statLeft");
+
+  const bestScore = el("bestScore");
+  const bestStreak = el("bestStreak");
+  const bookCount = el("bookCount");
+
+  const qText = el("qText");
+  const choices = el("choices");
+  const typeBox = el("typeBox");
+  const typeInput = el("typeInput");
+  const btnTypeSubmit = el("btnTypeSubmit");
+  const btnHint = el("btnHint");
+  const btn5050 = el("btn5050");
+  const hintLeft = el("hintLeft");
+  const fiftyLeft = el("fiftyLeft");
+  const hintArea = el("hintArea");
+  const timerArea = el("timerArea");
+  const progressBar = el("progressBar");
+  const badgeText = el("badgeText");
+
+  const overlay = el("overlay");
+  const modalIco = el("modalIco");
+  const modalResultText = el("modalResultText");
+  const modalSubText = el("modalSubText");
+  const modalAnswer = el("modalAnswer");
+  const modalExplain = el("modalExplain");
+  const modalStamp = el("modalStamp");
+
+  const screenFlash = el("screenFlash");
+  const fxLayer = el("fxLayer");
+  const announce = el("announce");
+  const WRAP = document.querySelector(".wrap");
+  const btnNext = el("btnNext");
+
+  const sumScore = el("sumScore");
+  const sumCorrect = el("sumCorrect");
+  const sumMaxStreak = el("sumMaxStreak");
+  const sumMsg = el("sumMsg");
+  const wrongList = el("wrongList");
+
+  const bookList = el("bookList");
+
+  // top buttons
+  el("btnToStart").addEventListener("click", () => { sfxClick(); gotoStart(); });
+  el("btnToBook").addEventListener("click", () => { sfxClick(); gotoBook(); });
+  el("btnToBook2").addEventListener("click", () => { sfxClick(); gotoBook(); });
+  el("btnBookBack").addEventListener("click", () => { sfxClick(); gotoStart(); });
+  el("btnBookClear").addEventListener("click", () => {
+    sfxClick();
+    sfxClick();
+    if (!confirm("図鑑を全部消します。いい？")) return;
+    SAVE.book = {};
+    saveSave();
+    renderStartStats();
+    renderBook();
+  });
+
+  // ---------- selections ----------
+  let selRegion = "mix"; // mix/Africa/Oceania
+  let selDiff = "E";     // E/N/H
+  let selMode = "mix";   // mix/mcq/type
+
+  function setupChips() {
+    document.querySelectorAll(".chip[data-region]").forEach(ch => {
+      ch.addEventListener("click", () => {
+        sfxClick();
+        document.querySelectorAll(".chip[data-region]").forEach(x => x.classList.remove("on"));
+        ch.classList.add("on");
+        selRegion = ch.dataset.region;
+      });
+    });
+    document.querySelectorAll(".chip[data-diff]").forEach(ch => {
+      ch.addEventListener("click", () => {
+        sfxClick();
+        document.querySelectorAll(".chip[data-diff]").forEach(x => x.classList.remove("on"));
+        ch.classList.add("on");
+        selDiff = ch.dataset.diff;
+      });
+    });
+    document.querySelectorAll(".chip[data-mode]").forEach(ch => {
+      ch.addEventListener("click", () => {
+        document.querySelectorAll(".chip[data-mode]").forEach(x => x.classList.remove("on"));
+        ch.classList.add("on");
+        selMode = ch.dataset.mode;
+      });
+    });
+  }
+
+  
+  // ---------- audio (8bit) ----------
+  const audio = (() => {
+    let ctx = null;
+    let enabled = true;
+    let bgmOn = true;
+    let sfxOn = true;
+    let master = 0.45;
+
+    let bgmTimer = null;
+    let bgmNext = 0;
+    let bgmStep = 0;
+    let bgmMode = "normal";
+
+    function ensure(){
+      if (!enabled) return null;
+      if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)();
+      if (ctx.state === "suspended") ctx.resume().catch(()=>{});
+      return ctx;
+    }
+
+    function pullUI(){
+      enabled = !!(el("optSound")?.checked ?? true);
+      bgmOn   = !!(el("optBgm")?.checked ?? true);
+      sfxOn   = !!(el("optSfx")?.checked ?? true);
+      master  = Math.max(0, Math.min(1, (Number(el("optVol")?.value ?? 45) / 100)));
+    }
+
+    function apply(){
+      pullUI();
+      if (!enabled || !bgmOn) stopBgm();
+      else if (session) startBgm(bgmMode);
+    }
+
+    function midiToFreq(m){ return 440 * Math.pow(2, (m - 69) / 12); }
+
+    function tone({freq=440, when=null, dur=0.08, type="square", vol=0.07, slideTo=null}){
+      if (!enabled || !sfxOn) return;
+      const c = ensure(); if (!c) return;
+      const t0 = (when == null) ? c.currentTime : when;
+      const o = c.createOscillator();
+      const g = c.createGain();
+      o.type = type;
+      o.frequency.setValueAtTime(freq, t0);
+      if (slideTo) o.frequency.exponentialRampToValueAtTime(Math.max(30, slideTo), t0 + dur);
+      const v = Math.max(0.0002, vol * master);
+      g.gain.setValueAtTime(0.0001, t0);
+      g.gain.exponentialRampToValueAtTime(v, t0 + 0.01);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+      o.connect(g); g.connect(c.destination);
+      o.start(t0);
+      o.stop(t0 + dur + 0.02);
+    }
+
+    function noise({when=null, dur=0.06, vol=0.05, hp=900}){
+      if (!enabled || !sfxOn) return;
+      const c = ensure(); if (!c) return;
+      const t0 = (when == null) ? c.currentTime : when;
+      const len = Math.max(1, Math.floor(c.sampleRate * dur));
+      const buf = c.createBuffer(1, len, c.sampleRate);
+      const data = buf.getChannelData(0);
+      for (let i=0;i<len;i++){
+        const env = 1 - (i/len);
+        data[i] = (Math.random()*2-1) * env;
+      }
+      const src = c.createBufferSource(); src.buffer = buf;
+      const filter = c.createBiquadFilter(); filter.type="highpass"; filter.frequency.value = hp;
+      const g = c.createGain();
+      const v = Math.max(0.0002, vol * master);
+      g.gain.setValueAtTime(0.0001, t0);
+      g.gain.exponentialRampToValueAtTime(v, t0 + 0.005);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+      src.connect(filter); filter.connect(g); g.connect(c.destination);
+      src.start(t0); src.stop(t0 + dur);
+    }
+
+    // ---- SFX
+    function click(){ tone({freq: 1200, dur:0.04, vol:0.06, type:"square"}); }
+    function correct(){
+      const c = ensure(); if (!c) return;
+      const t = c.currentTime;
+      [76,79,83,88].forEach((m,i)=>tone({freq:midiToFreq(m), when:t+i*0.055, dur:0.06, vol:0.075}));
+      noise({when:t+0.02, dur:0.05, vol:0.03, hp:1400});
+    }
+    function wrong(){
+      const c = ensure(); if (!c) return;
+      const t = c.currentTime;
+      tone({freq: 220, when:t, dur:0.16, vol:0.09, slideTo:110});
+      noise({when:t+0.02, dur:0.10, vol:0.035, hp:700});
+    }
+    function bossIn(){
+      const c = ensure(); if (!c) return;
+      const t = c.currentTime;
+      [64,67,71,76].forEach((m,i)=>tone({freq:midiToFreq(m), when:t+i*0.06, dur:0.09, vol:0.07}));
+    }
+    function tick(){ tone({freq: 880, dur:0.03, vol:0.04}); }
+
+    // ---- BGM (simple chiptune sequencer)
+    const song = {
+      normal: {
+        tempo: 138,
+        mel: [76,null,79,null,83,null,79,null, 76,null,74,null,72,null,74,null,
+              76,null,79,null,83,null,79,null, 84,null,83,null,79,null,76,null,
+              79,null,83,null,88,null,83,null, 79,null,78,null,76,null,74,null,
+              72,null,74,null,76,null,74,null, 71,null,72,null,74,null,76,null],
+        bass:[52,null,null,null,52,null,null,null, 50,null,null,null,50,null,null,null,
+              48,null,null,null,48,null,null,null, 50,null,null,null,50,null,null,null],
+        drum:[1,null,2,null,1,null,2,null, 1,null,2,null,1,null,2,null,
+              1,null,2,null,1,null,2,null, 1,null,2,null,1,null,2,null]
+      },
+      boss: {
+        tempo: 162,
+        mel: [83,null,86,null,88,null,86,null, 83,null,81,null,79,null,81,null,
+              83,83,null,86,null,88,null,91,null, 88,null,86,null,83,null,81,null,
+              83,null,86,null,88,null,86,null, 93,null,91,null,88,null,86,null,
+              83,null,81,null,79,null,81,null, 83,null,86,null,88,null,91,null],
+        bass:[40,null,40,null,43,null,43,null, 45,null,45,null,43,null,43,null,
+              40,null,40,null,43,null,43,null, 47,null,47,null,43,null,43,null],
+        drum:[1,2,1,2, 1,2,1,2, 1,2,1,2, 1,2,1,2,
+              1,2,1,2, 1,2,1,2, 1,2,1,2, 1,2,1,2]
+      }
+    };
+
+    function scheduleStep(stepIdx, when, mode){
+      const c = ensure(); if (!c) return;
+      const s = song[mode] || song.normal;
+      const mel = s.mel[stepIdx % s.mel.length];
+      const bass = s.bass[stepIdx % s.bass.length];
+      const drum = s.drum[stepIdx % s.drum.length];
+
+      if (mel != null) {
+        // melody (square)
+        if (enabled && bgmOn){
+          const o = c.createOscillator();
+          const g = c.createGain();
+          o.type = "square";
+          o.frequency.setValueAtTime(midiToFreq(mel), when);
+          const v = Math.max(0.0002, 0.055 * master);
+          g.gain.setValueAtTime(0.0001, when);
+          g.gain.exponentialRampToValueAtTime(v, when + 0.01);
+          g.gain.exponentialRampToValueAtTime(0.0001, when + 0.12);
+          o.connect(g); g.connect(c.destination);
+          o.start(when); o.stop(when + 0.14);
+        }
+      }
+      if (bass != null && enabled && bgmOn) {
+        // bass (triangle)
+        const o = c.createOscillator();
+        const g = c.createGain();
+        o.type = "triangle";
+        o.frequency.setValueAtTime(midiToFreq(bass), when);
+        const v = Math.max(0.0002, 0.06 * master);
+        g.gain.setValueAtTime(0.0001, when);
+        g.gain.exponentialRampToValueAtTime(v, when + 0.01);
+        g.gain.exponentialRampToValueAtTime(0.0001, when + 0.16);
+        o.connect(g); g.connect(c.destination);
+        o.start(when); o.stop(when + 0.18);
+      }
+      if (!enabled || !bgmOn) return;
+      if (drum === 1) {
+        // kick
+        const o = c.createOscillator();
+        const g = c.createGain();
+        o.type = "square";
+        o.frequency.setValueAtTime(110, when);
+        o.frequency.exponentialRampToValueAtTime(55, when + 0.06);
+        const v = Math.max(0.0002, 0.06 * master);
+        g.gain.setValueAtTime(0.0001, when);
+        g.gain.exponentialRampToValueAtTime(v, when + 0.005);
+        g.gain.exponentialRampToValueAtTime(0.0001, when + 0.08);
+        o.connect(g); g.connect(c.destination);
+        o.start(when); o.stop(when + 0.10);
+      } else if (drum === 2) {
+        // snare
+        noise({when, dur:0.05, vol:0.04, hp:1200});
+      }
+    }
+
+    function startBgm(mode="normal"){
+      pullUI();
+      bgmMode = mode;
+      if (!enabled || !bgmOn) { stopBgm(); return; }
+      const c = ensure(); if (!c) return;
+
+      stopBgm(false);
+      const s = song[bgmMode] || song.normal;
+      const stepDur = (60 / s.tempo) / 4; // 16th
+
+      bgmStep = 0;
+      bgmNext = c.currentTime + 0.06;
+      bgmTimer = setInterval(() => {
+        pullUI();
+        if (!enabled || !bgmOn) { stopBgm(); return; }
+        const now = c.currentTime;
+        while (bgmNext < now + 0.25) {
+          scheduleStep(bgmStep++, bgmNext, bgmMode);
+          bgmNext += stepDur;
+        }
+      }, 45);
+    }
+
+    function stopBgm(){
+      if (bgmTimer) clearInterval(bgmTimer);
+      bgmTimer = null;
+    }
+
+    function setMode(mode){
+      if (mode === bgmMode) return;
+      bgmMode = mode;
+      if (enabled && bgmOn && session) startBgm(bgmMode);
+    }
+
+    return { ensure, apply, click, correct, wrong, bossIn, tick, startBgm, stopBgm, setMode };
+  })();
+
+  function beep(freq=880, dur=0.08, gain=0.05){
+    // timer beep (respects optSound + optSfx)
+    if (!el("optSound")?.checked) return;
+    if (!el("optSfx")?.checked) return;
+    try{
+      const c = audio.ensure(); if (!c) return;
+      const t = c.currentTime;
+      const o = c.createOscillator();
+      const g = c.createGain();
+      o.type = "square";
+      o.frequency.setValueAtTime(Math.max(80, freq), t);
+      const master = Math.max(0, Math.min(1, Number(el("optVol")?.value ?? 45) / 100));
+      const v = Math.max(0.0002, Math.min(0.12, gain) * master);
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(v, t + 0.01);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      o.connect(g); g.connect(c.destination);
+      o.start(t);
+      o.stop(t + dur + 0.02);
+    } catch {}
+  }
+  function sfxCorrect(){ audio.correct(); }
+  function sfxWrong(){ audio.wrong(); }
+  function sfxClick(){ audio.click(); }
+
+
+
+  // ---------- helpers ----------
+  const shuffle = (arr) => {
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    return arr;
+  };
+
+  function norm(s) {
+    return (s || "")
+      .toString()
+      .replace(/[\s　]/g, "")
+      .replace(/[（）()\[\]「」『』・,，.。]/g, "")
+      .toLowerCase();
+  }
+
+
+  // ---------- 8bit FX ----------
+  function flashScreen(ok){
+    if (!screenFlash) return;
+    screenFlash.className = "screenFlash " + (ok ? "ok" : "ng");
+    // force reflow for animation restart
+    void screenFlash.offsetWidth;
+    screenFlash.classList.add("go");
+    setTimeout(() => { screenFlash.className = "screenFlash"; }, 280);
+  }
+
+  function showAnnounce({ ok, q, gained=0 }){
+    if (!announce) return;
+    const big = ok
+      ? (q?.isBoss ? "BOSS CLEAR!!" : "PERFECT!!")
+      : (q?.isBoss ? "BOSS MISS!!"  : "MISS!!");
+    const jp = ok ? `正解！！ +${gained}` : "不正解！！";
+    announce.textContent = `${big}
+${jp}`;
+    announce.className = "announce " + (ok ? "ok" : "ng");
+    void announce.offsetWidth;
+    announce.classList.add("show");
+  }
+
+  function spawnPixels(ok){
+    if (!fxLayer) return;
+    const n = ok ? 30 : 22;
+    const cx = Math.round(window.innerWidth * 0.5);
+    const cy = Math.round(window.innerHeight * 0.22);
+    for (let i=0; i<n; i++){
+      const d = document.createElement("div");
+      d.className = "px " + (ok ? "good" : "bad");
+      const ang = (Math.PI * 2) * (i / n) + (Math.random()*0.6-0.3);
+      const dist = (ok ? 280 : 200) * (0.55 + Math.random()*0.75);
+      const dx = Math.round(Math.cos(ang) * dist);
+      const dy = Math.round(Math.sin(ang) * dist + (ok ? 80 : 120));
+      d.style.left = cx + "px";
+      d.style.top  = cy + "px";
+      d.style.setProperty("--dx", dx + "px");
+      d.style.setProperty("--dy", dy + "px");
+      fxLayer.appendChild(d);
+      d.addEventListener("animationend", () => d.remove(), { once:true });
+    }
+  }
+
+  function fxResult({ ok, q, gained=0 }){
+    flashScreen(ok);
+    showAnnounce({ ok, q, gained });
+    spawnPixels(ok);
+    if (!ok && WRAP){
+      WRAP.classList.add("shake");
+      setTimeout(()=>WRAP.classList.remove("shake"), 380);
+    }
+  }
+
+
+  // ---------- game state ----------
+  let session = null;
+  let timerId = null;
+  let timeLeft = 0;
+
+  function makeSession({ practiceOnly=false }={}) {
+    const all = QUESTIONS.slice();
+
+    // region filter
+    let pool = all.filter(q => {
+      if (selRegion === "mix") return true;
+      return q.region === selRegion;
+    });
+
+    // mode filter (soft)
+    if (selMode === "mcq") {
+      // mostly mcq; keep a few type for boss
+      pool = pool.filter(q => q.type === "mcq" || q.difficulty === "H");
+    } else if (selMode === "type") {
+      pool = pool.filter(q => q.type === "type" || q.difficulty === "H");
+    }
+
+    // difficulty filter
+    if (selDiff === "E") {
+      pool = pool.filter(q => q.difficulty !== "H");
+    } else if (selDiff === "H") {
+      // keep all, but we will select more hard later
+    }
+
+    // practice: wrong only
+    if (practiceOnly) {
+      const wrongIds = new Set(SAVE.wrongBank || []);
+      const practicePool = pool.filter(q => wrongIds.has(q._id));
+      if (practicePool.length >= 5) pool = practicePool;
+      // if too few, fall back to normal pool
+    }
+
+    // attach ids
+    pool.forEach((q, idx) => {
+      if (!q._id) q._id = `${q.region}_${idx}_${norm(q.prompt).slice(0,10)}`;
+    });
+
+    // question count
+    const count = selDiff === "E" ? 12 : (selDiff === "N" ? 15 : 18);
+
+    // prioritize: for hard, sample more H
+    let pick = [];
+    if (selDiff === "H") {
+      const hard = pool.filter(q => q.difficulty === "H");
+      const easy = pool.filter(q => q.difficulty !== "H");
+      pick = shuffle(hard).slice(0, Math.min(8, hard.length))
+        .concat(shuffle(easy).slice(0, Math.max(0, count - Math.min(8, hard.length))));
+      pick = shuffle(pick);
+    } else {
+      pick = shuffle(pool).slice(0, Math.min(count, pool.length));
+    }
+
+    // ensure boss candidate list
+    const bossCand = pool.filter(q => q.type === "type" || q.difficulty === "H");
+    const bossList = shuffle(bossCand).slice(0, 4);
+
+    // mark boss rounds (every 5th question)
+    const rounds = pick.map((q, i) => {
+      return Object.assign({}, q, {
+        isBoss: ((i+1) % 5 === 0),
+      });
+    });
+
+    // replace some boss rounds with stronger boss questions if possible
+    let b = 0;
+    for (let i=0; i<rounds.length; i++) {
+      if (rounds[i].isBoss && bossList[b]) {
+        rounds[i] = Object.assign({}, bossList[b], { isBoss:true });
+        b++;
+      }
+    }
+
+    return {
+      idx: 0,
+      rounds,
+      score: 0,
+      hp: 3,
+      streak: 0,
+      maxStreak: 0,
+      correct: 0,
+      wrong: [],
+      hintLeft: 3,
+      fiftyLeft: 2,
+      usedFiftyThisQ: false,
+      usedHintThisQ: false,
+    };
+  }
+
+  function updateTopStats() {
+    statScore.textContent = session ? session.score : 0;
+    statStreak.textContent = session ? session.streak : 0;
+    statHp.textContent = session ? session.hp : 3;
+    statLeft.textContent = session ? (session.rounds.length - session.idx) : "-";
+  }
+
+  function setScreen(name) {
+    Object.values(screens).forEach(s => s.classList.remove("active"));
+    screens[name].classList.add("active");
+  }
+
+  function gotoStart() {
+    stopTimer();
+    audio.stopBgm();
+    session = null;
+    screenTitle.textContent = "スタート";
+    screenSub.textContent = "地理の知識を“ゲーム”で固める！";
+    setScreen("start");
+    renderStartStats();
+    updateTopStats();
+  }
+
+  function gotoBook() {
+    stopTimer();
+    audio.stopBgm();
+    screenTitle.textContent = "図鑑";
+    screenSub.textContent = "正解した用語がたまる";
+    setScreen("book");
+    renderBook();
+  }
+
+  function gotoGame() {
+    screenTitle.textContent = "バトル中";
+    screenSub.textContent = "落ち着いて、確実に取る";
+    setScreen("game");
+  }
+
+  function gotoSummary() {
+    stopTimer();
+    audio.stopBgm();
+    screenTitle.textContent = "結果";
+    screenSub.textContent = "まちがいを潰すと伸びる";
+    setScreen("summary");
+  }
+
+  function renderStartStats() {
+    bestScore.textContent = SAVE.bestScore || 0;
+    bestStreak.textContent = SAVE.bestStreak || 0;
+    bookCount.textContent = Object.keys(SAVE.book || {}).length;
+  }
+
+  function renderBook() {
+    const items = Object.values(SAVE.book || {})
+      .sort((a,b)=> (b.last||0) - (a.last||0));
+
+    bookList.innerHTML = "";
+    if (items.length === 0) {
+      bookList.innerHTML = `<div class="li"><div class="k">まだ0件</div><div class="v">ゲームで正解すると増える。</div></div>`;
+      return;
+    }
+    for (const it of items) {
+      const div = document.createElement("div");
+      div.className = "li";
+      div.innerHTML = `
+        <div class="k">${escapeHtml(it.term)} <span style="color:rgba(233,241,255,.55);font-size:11px;">（${escapeHtml(it.region)}）</span></div>
+        <div class="v">${escapeHtml(it.explain || "")}</div>
+      `;
+      bookList.appendChild(div);
+    }
+  }
+
+  function escapeHtml(s) {
+    return (s||"").toString()
+      .replaceAll("&","&amp;")
+      .replaceAll("<","&lt;")
+      .replaceAll(">","&gt;")
+      .replaceAll('"',"&quot;")
+      .replaceAll("'","&#39;");
+  }
+
+  // ---------- gameplay ----------
+  function startGame({ practiceOnly=false }={}) {
+    session = makeSession({ practiceOnly });
+    // audio unlock + start BGM
+    audio.ensure();
+    audio.setMode("normal");
+    audio.apply();
+    updateTopStats();
+    hintArea.style.display = "none";
+    timerArea.style.display = "none";
+    gotoGame();
+    renderQuestion();
+  }
+
+  function currentQ() {
+    return session.rounds[session.idx];
+  }
+
+  function renderQuestion() {
+    if (!session) return;
+    session.usedFiftyThisQ = false;
+    session.usedHintThisQ = false;
+
+    const q = currentQ();
+    updateTopStats();
+
+    // BGM mode switch + boss jingle
+    audio.setMode(q.isBoss ? "boss" : "normal");
+    if (q.isBoss) audio.bossIn();
+
+    // badge
+    badgeText.textContent = q.isBoss ? "BOSS" : `STAGE ${session.idx+1}`;
+    // question text
+    qText.textContent = q.prompt;
+
+    // hint
+    hintArea.style.display = "none";
+    hintArea.textContent = "";
+
+    // timer
+    if (el("optTimer").checked) {
+      timeLeft = q.isBoss ? 15 : 22;
+      timerArea.style.display = "block";
+      timerArea.innerHTML = `⏱ のこり時間：<b style="font-family:var(--mono)">${timeLeft}</b> 秒`;
+      startTimer();
+    } else {
+      timerArea.style.display = "none";
+      stopTimer();
+    }
+
+    // progress
+    const pct = Math.round((session.idx / session.rounds.length) * 100);
+    progressBar.style.width = pct + "%";
+
+    // buttons state
+    btnHint.disabled = (session.hintLeft <= 0);
+    btn5050.disabled = (session.fiftyLeft <= 0);
+
+    hintLeft.textContent = `(${session.hintLeft})`;
+    fiftyLeft.textContent = `(${session.fiftyLeft})`;
+
+    // render by type
+    choices.innerHTML = "";
+    typeBox.style.display = "none";
+
+    // decide render type: boss may force type if possible
+    let renderType = q.type;
+    if (q.isBoss && q.type === "mcq" && selMode !== "mcq") {
+      // boss in mix/type mode: allow typing challenge using the correct answer
+      renderType = "type";
+    }
+
+    if (renderType === "type") {
+      typeBox.style.display = "flex";
+      typeInput.value = "";
+      typeInput.focus({preventScroll:true});
+      choices.innerHTML = "";
+    } else {
+      typeBox.style.display = "none";
+      const opts = q.choices && q.choices.length ? q.choices.slice() : makeChoicesFromAnswer(q);
+      shuffle(opts);
+
+      for (const opt of opts) {
+        const b = document.createElement("button");
+        b.className = "choice";
+        b.type = "button";
+        b.textContent = opt;
+        b.addEventListener("click", () => { sfxClick(); submitAnswer({ kind:"mcq", value: opt, button: b, allButtons: choices.querySelectorAll(".choice") }); });
+        choices.appendChild(b);
+      }
+    }
+  }
+
+  function makeChoicesFromAnswer(q) {
+    // fallback: create pseudo choices from other answers
+    const answers = QUESTIONS.map(x => x.answer).filter(Boolean);
+    const pick = new Set([q.answer]);
+    while (pick.size < 4 && answers.length) {
+      pick.add(answers[Math.floor(Math.random()*answers.length)]);
+    }
+    return Array.from(pick);
+  }
+
+  function isCorrect(q, userValue) {
+    const ans = norm(q.answer);
+    const u = norm(userValue);
+    if (u === ans) return true;
+    const alts = (q.alts || []).map(norm);
+    return alts.includes(u);
+  }
+
+  function submitAnswer({ kind, value, button=null, allButtons=null }) {
+    if (!session) return;
+    stopTimer();
+
+    const q = currentQ();
+    const ok = isCorrect(q, value);
+
+    // lock buttons
+    if (allButtons) allButtons.forEach(b => b.disabled = true);
+    btnHint.disabled = true;
+    btn5050.disabled = true;
+    btnTypeSubmit.disabled = true;
+
+    // show marks
+    if (kind === "mcq" && allButtons) {
+      allButtons.forEach(b => {
+        if (isCorrect(q, b.textContent)) b.classList.add("correct");
+      });
+      if (!ok && button) button.classList.add("wrong");
+    }
+
+    // scoring
+    const base = q.isBoss ? 220 : 120;
+    const diffMul = (selDiff === "E") ? 1.0 : (selDiff === "N" ? 1.15 : 1.35);
+    const streakMul = 1 + Math.min(session.streak, 10) * 0.06;
+
+    let gained = 0;
+
+    if (ok) {
+      session.correct += 1;
+      session.streak += 1;
+      session.maxStreak = Math.max(session.maxStreak, session.streak);
+      gained = Math.round(base * diffMul * streakMul);
+      session.score += gained;
+
+      // add to book
+      const term = q.answer;
+      SAVE.book[term] = {
+        term,
+        explain: q.explain || "",
+        region: q.region,
+        last: Date.now()
+      };
+      saveSave();
+      sfxCorrect();
+    } else {
+      session.wrong.push(q);
+      session.hp -= 1;
+      session.streak = 0;
+
+      // store wrong bank
+      const bank = new Set(SAVE.wrongBank || []);
+      bank.add(q._id);
+      // keep last 80
+      SAVE.wrongBank = Array.from(bank).slice(-80);
+      saveSave();
+      sfxWrong();
+    }
+
+    updateTopStats();
+
+    // show overlay with explanation
+    showOverlay({
+      ok,
+      gained,
+      q,
+      user: value
+    });
+  }
+
+  function showOverlay({ ok, gained, q, user }) {
+    overlay.classList.add("show");
+    overlay.dataset.result = ok ? "ok" : "ng";
+
+    // big stamp + flashy FX
+    if (modalStamp) {
+      modalStamp.textContent = ok
+        ? (q.isBoss ? "BOSS CLEAR!!" : "PERFECT!!")
+        : (q.isBoss ? "BOSS MISS!!"  : "MISS!!");
+    }
+    fxResult({ ok, q, gained });
+
+    modalIco.classList.toggle("ok", ok);
+    modalIco.classList.toggle("ng", !ok);
+    modalIco.textContent = ok ? "OK" : "NG";
+
+    modalResultText.textContent = ok ? `正解！ +${gained}` : `不正解…`;
+    modalSubText.textContent = q.isBoss ? "ボスを倒した！" : "次へ進もう";
+
+    modalAnswer.textContent = q.answer;
+    modalExplain.textContent = q.explain || "（解説は未登録）";
+
+    // ESC closes hint if open
+  }
+
+  function closeOverlay() {
+    overlay.classList.remove("show");
+    overlay.dataset.result = "";
+  }
+
+  function next() {
+    closeOverlay();
+    if (!session) return;
+
+    // re-enable submit
+    btnTypeSubmit.disabled = false;
+    btnHint.disabled = (session.hintLeft <= 0);
+    btn5050.disabled = (session.fiftyLeft <= 0);
+
+    session.idx += 1;
+
+    if (session.hp <= 0 || session.idx >= session.rounds.length) {
+      finishGame();
+      return;
+    }
+    renderQuestion();
+  }
+
+  function finishGame() {
+    // update best
+    SAVE.bestScore = Math.max(SAVE.bestScore || 0, session.score);
+    SAVE.bestStreak = Math.max(SAVE.bestStreak || 0, session.maxStreak);
+    saveSave();
+
+    gotoSummary();
+    sumScore.textContent = session.score;
+    sumCorrect.textContent = `${session.correct} / ${session.rounds.length}`;
+    sumMaxStreak.textContent = session.maxStreak;
+
+    const rate = Math.round((session.correct / session.rounds.length) * 100);
+    let msg = `正答率：${rate}%。`;
+    if (session.hp <= 0) msg += " HPが0になった。まちがい復習で強くなろう。";
+    else msg += " クリア！ まちがい復習で仕上げよう。";
+    sumMsg.textContent = msg;
+
+    // list wrong
+    wrongList.innerHTML = "";
+    if (session.wrong.length === 0) {
+      wrongList.innerHTML = `<div class="li"><div class="k">まちがい0！</div><div class="v">この調子。入力モードにするとさらに強くなる。</div></div>`;
+    } else {
+      const uniq = [];
+      const seen = new Set();
+      for (const w of session.wrong) {
+        if (seen.has(w.answer)) continue;
+        seen.add(w.answer);
+        uniq.push(w);
+      }
+      for (const w of uniq.slice(0, 12)) {
+        const div = document.createElement("div");
+        div.className = "li";
+        div.innerHTML = `
+          <div class="k">Q：${escapeHtml(w.prompt)}</div>
+          <div class="v"><b>正解：</b>${escapeHtml(w.answer)}<br/>${escapeHtml(w.explain || "")}</div>
+        `;
+        wrongList.appendChild(div);
+      }
+    }
+
+    // update top
+    session = null;
+    updateTopStats();
+    renderStartStats();
+  }
+
+  // ---------- hint / 50:50 ----------
+  btnHint.addEventListener("click", () => {
+    sfxClick();
+    if (!session || session.hintLeft <= 0) return;
+    const q = currentQ();
+    if (session.usedHintThisQ) {
+      hintArea.style.display = hintArea.style.display === "none" ? "block" : "none";
+      return;
+    }
+    session.hintLeft -= 1;
+    session.usedHintThisQ = true;
+    hintLeft.textContent = `(${session.hintLeft})`;
+    hintArea.style.display = "block";
+    hintArea.innerHTML = `💡 ヒント：${escapeHtml(q.hint || "（ヒントなし）")}`;
+    btnHint.disabled = (session.hintLeft <= 0);
+    beep(660, 0.07, 0.035);
+  });
+
+  btn5050.addEventListener("click", () => {
+    sfxClick();
+    if (!session || session.fiftyLeft <= 0) return;
+    if (session.usedFiftyThisQ) return;
+
+    const q = currentQ();
+    const btns = Array.from(choices.querySelectorAll(".choice"));
+    if (btns.length === 0) return; // typing mode
+
+    // find wrong options
+    const wrong = btns.filter(b => !isCorrect(q, b.textContent));
+    shuffle(wrong);
+    // disable 2 wrong
+    let removed = 0;
+    for (const b of wrong) {
+      if (removed >= 2) break;
+      b.disabled = true;
+      b.style.opacity = "0.35";
+      removed++;
+    }
+
+    session.fiftyLeft -= 1;
+    session.usedFiftyThisQ = true;
+    fiftyLeft.textContent = `(${session.fiftyLeft})`;
+    btn5050.disabled = (session.fiftyLeft <= 0);
+    beep(520, 0.06, 0.03);
+  });
+
+  // typing submit
+  btnTypeSubmit.addEventListener("click", () => {
+    sfxClick();
+    if (!session) return;
+    submitAnswer({ kind:"type", value: typeInput.value });
+  });
+  typeInput.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      btnTypeSubmit.click();
+    }
+  });
+
+  // overlay controls
+  btnNext.addEventListener("click", () => { sfxClick(); next(); });
+  el("btnCloseOverlay").addEventListener("click", () => {
+    sfxClick();
+    closeOverlay();
+    // allow reading; next is still needed
+  });
+  overlay.addEventListener("click", (e) => {
+    if (e.target === overlay) {
+      // click outside: do nothing (avoid accidental)
+    }
+  });
+  document.addEventListener("keydown", (e) => {
+    if (overlay.classList.contains("show")) {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        next();
+      } else if (e.key === "Escape") {
+        // just close overlay (no progress)
+        closeOverlay();
+      }
+    } else {
+      if (e.key === "Escape" && hintArea.style.display !== "none") {
+        hintArea.style.display = "none";
+      }
+    }
+  });
+
+  // timer
+  function startTimer() {
+    stopTimer();
+    timerId = setInterval(() => {
+      timeLeft -= 1;
+      timerArea.innerHTML = `⏱ のこり時間：<b style="font-family:var(--mono)">${timeLeft}</b> 秒`;
+      if (timeLeft === 5) audio.tick();
+      if (timeLeft <= 0) {
+        stopTimer();
+        // timeout is wrong
+        submitAnswer({ kind:"timeout", value:"" });
+      }
+    }, 1000);
+  }
+  function stopTimer() {
+    if (timerId) clearInterval(timerId);
+    timerId = null;
+  }
+
+  // start buttons
+
+  // audio settings change
+  ["optSound","optBgm","optSfx","optVol"].forEach(id => {
+    const x = el(id);
+    if (!x) return;
+    x.addEventListener("change", () => audio.apply());
+    x.addEventListener("input",  () => audio.apply());
+  });
+
+  el("btnStart").addEventListener("click", () => { sfxClick(); startGame({ practiceOnly:false }); });
+  el("btnPractice").addEventListener("click", () => { sfxClick(); startGame({ practiceOnly:true }); });
+  el("btnRetry").addEventListener("click", () => { sfxClick(); startGame({ practiceOnly:false }); });
+  el("btnReviewWrong").addEventListener("click", () => { sfxClick(); startGame({ practiceOnly:true }); });
+
+  el("btnReset").addEventListener("click", () => {
+    if (!confirm("ベストスコアや図鑑も消えます。いい？")) return;
+    SAVE = structuredClone(defaultSave);
+    saveSave();
+    renderStartStats();
+    renderBook();
+    alert("リセット完了");
+  });
+
+  // initial
+  setupChips();
+  gotoStart();
+  audio.apply();
+
+})();
+
+</script>
+</body>
+</html>
